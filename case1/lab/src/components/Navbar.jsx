@@ -7,6 +7,11 @@ function Navbar() {
 
   const isActive = (path) => location.pathname === path;
 
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    window.location.href = "/";
+  };
+
   return (
     <motion.nav
       initial={{ y: -80, opacity: 0 }}
@@ -47,7 +52,7 @@ function Navbar() {
 
         {/* Logout */}
         <motion.button
-          onClick={() => navigate("/")}
+          onClick={handleLogout}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           style={{ ...styles.link, ...styles.logout }}

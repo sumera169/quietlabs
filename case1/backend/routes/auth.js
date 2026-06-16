@@ -41,9 +41,14 @@ router.post("/register", async (req, res) => {
       return res.status(400).json({ message: "All fields required" });
     }
 
-    const exists = await User.findOne({ email });
-    if (exists) {
-      return res.status(400).json({ message: "User already exists" });
+    const emailExists = await User.findOne({ email });
+    if (emailExists) {
+      return res.status(400).json({ message: "Email is already registered" });
+    }
+
+    const usernameExists = await User.findOne({ username });
+    if (usernameExists) {
+      return res.status(400).json({ message: "Username is already taken" });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
@@ -68,6 +73,7 @@ router.post("/register", async (req, res) => {
       },
     });
   } catch (err) {
+    console.error("Register error:", err);
     res.status(500).json({ message: "Register failed" });
   }
 });

@@ -4,7 +4,7 @@ import axios from "axios";
 
 const API = "http://localhost:5500/api/auth";
 
-export default function Login() {
+export default function Login({ setAuth }) {
   const navigate = useNavigate();
   const [isRegister, setIsRegister] = useState(false);
   const [form, setForm] = useState({
@@ -43,6 +43,7 @@ export default function Login() {
       }
 
       localStorage.setItem("token", data.token);
+      if (setAuth) setAuth(true);
       navigate("/hardware");
     } catch (err) {
       setError(

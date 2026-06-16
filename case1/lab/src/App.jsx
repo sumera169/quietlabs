@@ -3,7 +3,7 @@ import { useState } from "react";
 import Login from "./pages/login";
 import Home from "./pages/home";
 import Store from "./pages/store";
-import Contact from "./pages/contact";
+import Contact from "./pages/contact"; 
 import Hardware from "./pages/hardware";
 import Navbar from "./components/Navbar.jsx";
 
